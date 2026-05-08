@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 2 - Comparative Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ML Comparative Analysis</div>
+        <div class="nav-links">
+            <a href="/" class="active">Predictor</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Comparative <span class="highlight">Analysis</span> of ML Algorithms</h1>
+            <p>Assignment 2: KNN, Decision Tree & Naive Bayes on CSV and Image Data</p>
+        </div>
+
+        <!-- Algorithm Selector -->
+        <div class="algo-selector">
+            <label>Select Algorithm:</label>
+            <div class="algo-buttons">
+                <button class="algo-btn active" onclick="selectAlgo('KNN')">KNN</button>
+                <button class="algo-btn" onclick="selectAlgo('Decision Tree')">Decision Tree</button>
+                <button class="algo-btn" onclick="selectAlgo('Naive Bayes')">Naive Bayes</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('csv')">CSV Data (Resume)</button>
+            <button class="tab" onclick="switchTab('image')">Image Data (Digits)</button>
+        </div>
+
+        <!-- CSV Tab -->
+        <div id="csvTab" class="tab-content active">
+            <div class="detector-card">
+                <h3 class="card-title">Resume Classification</h3>
+                <p class="card-desc">Classify resumes into job categories using <span id="csvAlgoLabel">KNN</span></p>
+
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">&#128196;</div>
+                    <p id="uploadText">Click to upload resume (PDF or TXT)</p>
+                    <input type="file" id="fileInput" accept=".pdf,.txt" hidden onchange="handleFile(this)">
+                </div>
+
+                <div class="divider"><span>OR</span></div>
+
+                <textarea id="resumeInput" placeholder="Paste your resume text here..." rows="8"></textarea>
+                <button id="analyzeBtn" onclick="analyzeResume()">
+                    <span id="btnText">Classify Resume</span>
+                    <span id="btnLoader" class="loader hidden"></span>
+                </button>
+            </div>
+
+            <div id="resultCard" class="result-card hidden">
+                <div class="result-header">
+                    <div class="result-icon category-icon">&#127919;</div>
+                    <div>
+                        <h2 id="categoryText"></h2>
+                        <p id="algoUsedText" class="sub-text"></p>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>All Algorithms Comparison</h3>
+                    <div id="algoCompare"></div>
+                </div>
+
+                <div class="resume-stats">
+                    <div class="stat-mini">
+                        <span class="stat-mini-value" id="wordCount">0</span>
+                        <span class="stat-mini-label">Words</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Tab -->
+        <div id="imageTab" class="tab-content">
+            <div class="detector-card">
+                <h3 class="card-title">Handwritten Digit Recognition</h3>
+                <p class="card-desc">Classify digits using <span id="imgAlgoLabel">KNN</span></p>
+                <div class="canvas-container">
+                    <canvas id="drawCanvas" width="280" height="280"></canvas>
+                    <div class="canvas-hint">Draw a digit (0-9) here</div>
+                </div>
+                <div class="canvas-actions">
+                    <button class="btn-secondary" onclick="clearCanvas()">Clear</button>
+                    <button id="predictBtn" onclick="predictDigit()">
+                        <span id="imgBtnText">Predict Digit</span>
+                        <span id="imgBtnLoader" class="loader hidden"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="digitResultCard" class="result-card hidden">
+                <div class="result-header">
+                    <div class="result-icon digit-icon" id="digitIcon"></div>
+                    <div>
+                        <h2 id="digitText"></h2>
+                        <p id="digitAlgoText" class="sub-text"></p>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>All Algorithms Comparison</h3>
+                    <div id="digitAlgoCompare"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Assignment 2: Comparative Analysis | Built with Flask & Scikit-Learn</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

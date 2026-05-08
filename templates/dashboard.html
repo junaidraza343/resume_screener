@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Comparative Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ML Comparative Analysis</div>
+        <div class="nav-links">
+            <a href="/">Predictor</a>
+            <a href="/dashboard" class="active">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Comparative <span class="highlight">Dashboard</span></h1>
+            <p>Performance comparison of KNN, Decision Tree & Naive Bayes</p>
+        </div>
+
+        <!-- ========== PART A: CSV Results ========== -->
+        <div class="section-header">
+            <span class="section-badge">Part A</span>
+            <h2>CSV Data - Resume Classification</h2>
+        </div>
+
+        <div class="stats-grid three-col">
+            <div class="stat-card accent-blue">
+                <div class="stat-number">{{ stats.total_resumes }}</div>
+                <div class="stat-label">Total Resumes</div>
+            </div>
+            <div class="stat-card accent-purple">
+                <div class="stat-number">{{ stats.num_categories }}</div>
+                <div class="stat-label">Job Categories</div>
+            </div>
+            <div class="stat-card accent-green">
+                <div class="stat-number">5000</div>
+                <div class="stat-label">TF-IDF Features</div>
+            </div>
+        </div>
+
+        <!-- CSV Comparison Table -->
+        <div class="metrics-section">
+            <h2>CSV Data - Algorithm Comparison</h2>
+            <div class="comparison-table">
+                <div class="table-header">
+                    <span class="col-algo">Algorithm</span>
+                    <span class="col-metric">Accuracy</span>
+                    <span class="col-metric">Precision</span>
+                    <span class="col-metric">Recall</span>
+                    <span class="col-metric">F1-Score</span>
+                </div>
+                {% for algo, res in stats.csv_results.items() %}
+                <div class="table-row {% if loop.first %}best-row{% endif %}">
+                    <span class="col-algo">
+                        {{ algo }}
+                        {% if res.accuracy == stats.csv_results.values()|map(attribute='accuracy')|max %}
+                        <span class="best-badge">Best</span>
+                        {% endif %}
+                    </span>
+                    <span class="col-metric val">{{ res.accuracy }}%</span>
+                    <span class="col-metric val">{{ res.precision }}%</span>
+                    <span class="col-metric val">{{ res.recall }}%</span>
+                    <span class="col-metric val">{{ res.f1 }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- CSV Visual Comparison -->
+        <div class="metrics-section">
+            <h2>CSV - Visual Accuracy Comparison</h2>
+            {% for algo, res in stats.csv_results.items() %}
+            <div class="bar-compare">
+                <span class="bar-label">{{ algo }}</span>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: {{ res.accuracy }}%"></div>
+                </div>
+                <span class="bar-value">{{ res.accuracy }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ========== PART B: Image Results ========== -->
+        <div class="section-header">
+            <span class="section-badge badge-image">Part B</span>
+            <h2>Image Data - Digit Recognition</h2>
+        </div>
+
+        <div class="stats-grid three-col">
+            <div class="stat-card accent-blue">
+                <div class="stat-number">{{ stats.total_images }}</div>
+                <div class="stat-label">Total Images</div>
+            </div>
+            <div class="stat-card accent-purple">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Digit Classes</div>
+            </div>
+            <div class="stat-card accent-green">
+                <div class="stat-number">{{ stats.image_size }}</div>
+                <div class="stat-label">Image Size</div>
+            </div>
+        </div>
+
+        <!-- Image Comparison Table -->
+        <div class="metrics-section">
+            <h2>Image Data - Algorithm Comparison</h2>
+            <div class="comparison-table">
+                <div class="table-header">
+                    <span class="col-algo">Algorithm</span>
+                    <span class="col-metric">Accuracy</span>
+                    <span class="col-metric">Precision</span>
+                    <span class="col-metric">Recall</span>
+                    <span class="col-metric">F1-Score</span>
+                </div>
+                {% for algo, res in stats.img_results.items() %}
+                <div class="table-row">
+                    <span class="col-algo">
+                        {{ algo }}
+                        {% if res.accuracy == stats.img_results.values()|map(attribute='accuracy')|max %}
+                        <span class="best-badge">Best</span>
+                        {% endif %}
+                    </span>
+                    <span class="col-metric val">{{ res.accuracy }}%</span>
+                    <span class="col-metric val">{{ res.precision }}%</span>
+                    <span class="col-metric val">{{ res.recall }}%</span>
+                    <span class="col-metric val">{{ res.f1 }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Image Visual Comparison -->
+        <div class="metrics-section">
+            <h2>Image - Visual Accuracy Comparison</h2>
+            {% for algo, res in stats.img_results.items() %}
+            <div class="bar-compare">
+                <span class="bar-label">{{ algo }}</span>
+                <div class="bar-track">
+                    <div class="bar-fill bar-fill-img" style="width: {{ res.accuracy }}%"></div>
+                </div>
+                <span class="bar-value">{{ res.accuracy }}%</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Model Info -->
+        <div class="model-info">
+            <h2>Model Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Algorithms</span>
+                    <span class="info-value">KNN, Decision Tree, Naive Bayes</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">CSV Dataset</span>
+                    <span class="info-value">Resume Dataset ({{ stats.total_resumes }} samples)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Image Dataset</span>
+                    <span class="info-value">Sklearn Digits ({{ stats.total_images }} images)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Train/Test Split</span>
+                    <span class="info-value">80% / 20%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Assignment 2: Comparative Analysis | Built with Flask & Scikit-Learn</p>
+    </footer>
+</body>
+</html>
